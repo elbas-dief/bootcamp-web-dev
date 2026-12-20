@@ -1,12 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react'
 import { useForm } from 'react-hook-form';
-import z, { email } from 'zod'
+import z from 'zod'
 import { api } from '../lib/axiosinstance';
+import { useMutation } from '@tanstack/react-query';
+import { Link, useNavigate } from 'react-router';
 
 const registerSchema = z
     .object({
-        name: z.string().min(3, "Name min 2 characters"),
+        name: z.string().min(3, "Name min 3 characters"),
         email: z.email(),
         password: z.string().min(8, "Password min 8 characters"),
         confirmPassword: z.string().min(8, "Confirm password min 8 characters")
@@ -26,6 +27,7 @@ type registerType = z.infer<typeof registerSchema>;
 // }
 
 export default function RegisterPage() {
+    const navigate = useNavigate();
     
     // Setup form & validasi
     const {
@@ -42,6 +44,19 @@ export default function RegisterPage() {
         return response.data;
     };
 
+    const { mutate } = useMutation({
+        mutationFn: handleRegister, // Proses mutation yang dijalankan
+
+        onSuccess: () => {
+            navigate("/login");
+        },
+        onError: () => {
+            alert("Register gagal, coba lagi!")
+        }
+    })
+
+    const onSubmit = (data: registerType) => {mutate(data)};
+
     //Setup proses data
 
     return (
@@ -55,51 +70,60 @@ export default function RegisterPage() {
                 </div>
 
                 <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                    <form className="card-body">
+                    <form className="card-body" onSubmit={handleSubmit(onSubmit)}>
                         <fieldset className="fieldset">
                             <label className="label" htmlFor="name">
                                 Full Name
                             </label>
                             <input
+                                {...register("name")}
                                 id="name"
-                                name="name"
                                 type="text"
                                 className="input input-bordered w-full"
                                 placeholder="Full Name"
                             />
 
+                            {errors.name && <p className="text-sm text-red-500">{errors.name.message}</p>}
+
+
                             <label className="label mt-2" htmlFor="email">
                                 Email
                             </label>
                             <input
+                                {...register("email")}
                                 id="email"
-                                name="email"
                                 type="email"
                                 className="input input-bordered w-full"
                                 placeholder="Email"
                             />
 
+                            {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
+
                             <label className="label mt-2" htmlFor="password">
                                 Password
                             </label>
                             <input
+                                {...register("password")}
                                 id="password"
-                                name="password"
                                 type="password"
                                 className="input input-bordered w-full"
                                 placeholder="Password"
                             />
 
+                            {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
+
                             <label className="label mt-2" htmlFor="confirmPassword">
                                 Confirm Password
                             </label>
                             <input
+                                {...register("confirmPassword")}
                                 id="confirmPassword"
-                                name="confirmPassword"
                                 type="password"
                                 className="input input-bordered w-full"
                                 placeholder="Confirm Password"
                             />
+
+                            {errors.confirmPassword && <p className="text-sm text-red-500">{errors.confirmPassword.message}</p>}
 
                             <button type="submit" className="btn btn-neutral mt-4 w-full">
                                 Register
@@ -108,9 +132,9 @@ export default function RegisterPage() {
 
                         <p className="text-center text-sm text-base-content/70 mt-2">
                             Sudah punya akun?{" "}
-                            <a href="/login" className="link link-hover font-medium">
+                            <Link to="/login" className="link link-hover font-medium">
                                 Login
-                            </a>
+                            </Link>
                         </p>
                     </form>
                 </div>
