@@ -33,6 +33,8 @@ $halaman = max(1, $halaman);
 $sqlTotal = "SELECT COUNT(*) AS total FROM products $where";
 $totalStmt = $conn->prepare($sqlTotal);
 
+// var_dump($totalStmt);
+
 if ($param !== '') {
     $totalStmt->bind_param('s', $param);
 }
@@ -46,7 +48,15 @@ $offset = ($halaman - 1) * $perHalaman;
 
 $sqlOffset = "SELECT * FROM products $where
             LIMIT $perHalaman OFFSET $offset";
-$pageList = $conn->query($sqlOffset)->fetch_all(MYSQLI_ASSOC);
+$pageStmt = $conn->prepare($sqlOffset);
+
+if ($param !== '') {
+    $pageStmt->bind_param('s', $param);
+}
+
+$pageStmt->execute();
+
+$pageList = $pageStmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
 $produkList = $halaman > 1 ? $pageList : $result;
 
@@ -60,7 +70,7 @@ $produkList = $halaman > 1 ? $pageList : $result;
 <main>
     <h1 style="text-align: center; margin-bottom:30px; font-weight:bold;">Mau Beli Apa Hari Ini?</h1>
     <section>
-        <div class="top-bar container">
+        <div class="container top-bar">
             <!-- Page -->
             <div class="page pagination">
                 <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
@@ -69,7 +79,7 @@ $produkList = $halaman > 1 ? $pageList : $result;
             </div>
 
             <!-- Search -->
-            <form action="" class="d-flex gap-3 search">
+            <form action="" class="gap-3 d-flex search">
                 <!-- <input type="text" name="search" class="form-control" placeholder="Cari produk..."> -->
                 <!-- <a href="?halaman=1&search=" type="submit" class="btn btn-primary" name="search">Search</a> -->
                 <input type="text" name="search" class="form-control" placeholder="Cari produk..." value="<?= $search; ?>">
@@ -82,14 +92,14 @@ $produkList = $halaman > 1 ? $pageList : $result;
 
         <!-- Produk Card -->
 
-        <ul class="product-list container">
+        <ul class="container product-list">
             <?php foreach ($produkList as $produk): ?>
                 <!-- Build Image Path -->
                 <?php
                 $image_path = $produk['image'] != NULL ? "./assets/produk/{$produk['image']}" : $img_placeholder;
                 ?>
 
-                <li class="card p-2 gap-1">
+                <li class="gap-1 p-2 card">
                     <img src="<?= $image_path; ?>" alt="<?= $produk['image']; ?>" class="image-product"><br>
                     <div class="nama-harga">
                         <!-- Attack Defender -->

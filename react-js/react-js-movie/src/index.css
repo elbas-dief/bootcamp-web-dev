@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Warna dan font milik project ini. Setelah ditulis di sini,
+   kita bisa memakai class seperti bg-ink, text-bulb, font-display. */
+@theme {
+  --color-ink: #18212c;
+  --color-panel: #222d3b;
+  --color-line: #364353;
+  --color-paper: #f1eadc;
+  --color-dim: #a3aebb;
+  --color-bulb: #f4b63f;
+
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+/* Garis fokus yang jelas saat user pindah elemen pakai tombol Tab */
+:focus-visible {
+  outline: 2px solid var(--color-bulb);
+  outline-offset: 2px;
+}
