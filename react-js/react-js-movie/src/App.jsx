@@ -24,23 +24,23 @@ export default function App() {
 
   return (
     <Layout>
-      <h1 className="font-display text-5xl font-extrabold">Latihan state</h1>
+      <h1 className="text-5xl font-extrabold font-display">Latihan state</h1>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4 mt-6">
         {/* [C] Controlled input: nilainya selalu dari state */}
         <input
           type="text"
           value={keyword}
           onChange={(event) => setKeyword(event.target.value)}
           placeholder="Ketik judul"
-          className="rounded border border-line bg-panel px-3 py-2"
+          className="px-3 py-2 border rounded border-line bg-panel"
         />
 
         {/* [D] Event klik membalik nilai true/false */}
         <button
           type="button"
           onClick={() => setOnlyGood(!onlyGood)}
-          className="rounded border border-line px-3 py-2 font-bold hover:border-bulb"
+          className="px-3 py-2 font-bold border rounded border-line hover:border-bulb"
         >
           {onlyGood ? "Tampilkan semua" : "Hanya rating 7 ke atas"}
         </button>
